@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - FreelanceEtudiant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">🎓 <span>FreelanceEtudiant</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="offres.php">Offres</a></li>
+                <li><a href="connexion.html">Connexion</a></li>
+                <li><a href="inscription.html" class="btn-nav active">S'inscrire</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FORMULAIRE D'INSCRIPTION -->
+    <main class="form-page">
+        <div class="form-container">
+            <h1 class="form-title">Créer un compte</h1>
+            <p class="form-subtitle">Rejoignez notre communauté gratuitement</p>
+
+            <!-- Sélection du type de compte -->
+            <div class="type-selector">
+                <button class="type-btn active" id="btn-etudiant" onclick="selectType('etudiant')">
+                    🎓 Étudiant
+                </button>
+                <button class="type-btn" id="btn-entreprise" onclick="selectType('entreprise')">
+                    🏢 Entreprise
+                </button>
+            </div>
+
+            <!-- Messages d'erreur/succès -->
+            <div id="message-zone"></div>
+
+            <!-- FORMULAIRE -->
+            <form id="form-inscription" action="inscription.php" method="POST" novalidate>
+                <input type="hidden" name="type_compte" id="type_compte" value="etudiant">
+
+                <!-- Champs communs -->
+                <div class="form-group">
+                    <label for="prenom">Prénom *</label>
+                    <input type="text" id="prenom" name="prenom" 
+                           placeholder="Votre prénom" required>
+                    <span class="error-msg" id="error-prenom"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="nom">Nom *</label>
+                    <input type="text" id="nom" name="nom" 
+                           placeholder="Votre nom" required>
+                    <span class="error-msg" id="error-nom"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" 
+                           placeholder="exemple@email.com" required>
+                    <span class="error-msg" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe">Mot de passe *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="mot_de_passe" name="mot_de_passe" 
+                               placeholder="Minimum 6 caractères" required>
+                        <button type="button" class="toggle-password" 
+                                onclick="togglePassword('mot_de_passe')">👁️</button>
+                    </div>
+                    <span class="error-msg" id="error-mdp"></span>
+                    <!-- Indicateur de force -->
+                    <div class="password-strength" id="strength-bar">
+                        <div class="strength-fill" id="strength-fill"></div>
+                    </div>
+                    <small id="strength-text"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmation">Confirmer le mot de passe *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmation" name="confirmation" 
+                               placeholder="Répétez votre mot de passe" required>
+                        <button type="button" class="toggle-password" 
+                                onclick="togglePassword('confirmation')">👁️</button>
+                    </div>
+                    <span class="error-msg" id="error-confirm"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" 
+                           placeholder="06 XX XX XX XX">
+                    <span class="error-msg" id="error-tel"></span>
+                </div>
+
+                <!-- Champs spécifiques étudiant -->
+                <div id="champs-etudiant">
+                    <div class="form-group">
+                        <label for="ecole">École / Université *</label>
+                        <input type="text" id="ecole" name="ecole" 
+                               placeholder="Nom de votre établissement">
+                        <span class="error-msg" id="error-ecole"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="niveau_etudes">Niveau d'études *</label>
+                        <select id="niveau_etudes" name="niveau_etudes">
+                            <option value="">-- Choisir --</option>
+                            <option value="bac">Bac</option>
+                            <option value="bac+1">Bac+1</option>
+                            <option value="bac+2">Bac+2</option>
+                            <option value="bac+3">Bac+3 (Licence)</option>
+                            <option value="bac+4">Bac+4 (Master 1)</option>
+                            <option value="bac+5">Bac+5 (Master 2)</option>
+                        </select>
+                        <span class="error-msg" id="error-niveau"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="competences">Compétences principales</label>
+                        <textarea id="competences" name="competences" rows="3"
+                                  placeholder="Ex: HTML, CSS, JavaScript, Photoshop..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="disponibilite">Disponibilité *</label>
+                        <select id="disponibilite" name="disponibilite">
+                            <option value="">-- Choisir --</option>
+                            <option value="week-end">Week-end seulement</option>
+                            <option value="soir">Soirs en semaine</option>
+                            <option value="vacances">Vacances scolaires</option>
+                            <option value="temps_partiel">Temps partiel</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques entreprise -->
+                <div id="champs-entreprise" style="display:none;">
+                    <div class="form-group">
+                        <label for="nom_entreprise">Nom de l'entreprise *</label>
+                        <input type="text" id="nom_entreprise" name="nom_entreprise" 
+                               placeholder="Nom de votre entreprise">
+                        <span class="error-msg" id="error-entreprise"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secteur">Secteur d'activité *</label>
+                        <select id="secteur" name="secteur">
+                            <option value="">-- Choisir --</option>
+                            <option value="informatique">Informatique / Tech</option>
+                            <option value="commerce">Commerce / Vente</option>
+                            <option value="communication">Communication / Marketing</option>
+                            <option value="sante">Santé</option>
+                            <option value="education">Éducation</option>
+                            <option value="artisanat">Artisanat</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description_entreprise">Description de l'entreprise</label>
+                        <textarea id="description_entreprise" name="description_entreprise" 
+                                  rows="3"
+                                  placeholder="Décrivez votre entreprise en quelques mots..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="site_web">Site web</label>
+                        <input type="url" id="site_web" name="site_web" 
+                               placeholder="https://www.monentreprise.fr">
+                    </div>
+                </div>
+
+                <!-- CGU -->
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cgu" name="cgu" required>
+                        <span>J'accepte les <a href="#" class="link">conditions d'utilisation</a> *</span>
+                    </label>
+                    <span class="error-msg" id="error-cgu"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="btn-submit">
+                    Créer mon compte
+                </button>
+            </form>
+
+            <p class="form-footer">
+                Déjà inscrit ? <a href="connexion.html" class="link">Se connecter</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- FOOTER simplifié -->
+    <footer class="footer-simple">
+        <p>© 2025 FreelanceEtudiant - Projet SIO1 S2</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

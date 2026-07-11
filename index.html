@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceEtudiant - Trouvez votre mission</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                🎓 <span>FreelanceEtudiant</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="offres.php">Offres</a></li>
+                <li><a href="connexion.html">Connexion</a></li>
+                <li><a href="inscription.html" class="btn-nav">S'inscrire</a></li>
+            </ul>
+            <!-- Menu hamburger pour mobile -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>La plateforme freelance <br><span class="highlight">made for students</span></h1>
+            <p class="hero-desc">
+                Étudiants, trouvez des missions adaptées à votre emploi du temps.<br>
+                Entreprises, recrutez des talents motivés à petit prix.
+            </p>
+            <div class="hero-buttons">
+                <a href="inscription.html?type=etudiant" class="btn btn-primary">
+                    Je suis étudiant 🎓
+                </a>
+                <a href="inscription.html?type=entreprise" class="btn btn-secondary">
+                    Je suis une entreprise 🏢
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-card">
+                <div class="card-icon">💼</div>
+                <h3>+120 missions disponibles</h3>
+                <p>Développement web, design, rédaction...</p>
+            </div>
+            <div class="hero-card">
+                <div class="card-icon">⭐</div>
+                <h3>Gratuit pour les étudiants</h3>
+                <p>Inscription et candidature 100% gratuites</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATISTIQUES ========== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat-item">
+                <h2>150+</h2>
+                <p>Étudiants inscrits</p>
+            </div>
+            <div class="stat-item">
+                <h2>45+</h2>
+                <p>Entreprises partenaires</p>
+            </div>
+            <div class="stat-item">
+                <h2>120+</h2>
+                <p>Missions proposées</p>
+            </div>
+            <div class="stat-item">
+                <h2>80+</h2>
+                <p>Missions complétées</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COMMENT ÇA MARCHE ========== -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Comment ça marche ?</h2>
+            <p class="section-subtitle">Simple, rapide et efficace</p>
+
+            <div class="steps-container">
+                <!-- Pour les étudiants -->
+                <div class="steps-column">
+                    <h3 class="steps-title etudiant">🎓 Pour les étudiants</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Créez votre profil</h4>
+                            <p>Indiquez vos compétences, votre formation et vos disponibilités</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Parcourez les offres</h4>
+                            <p>Filtrez par domaine, durée et rémunération</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Candidatez et travaillez !</h4>
+                            <p>Envoyez votre candidature en un clic</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pour les entreprises -->
+                <div class="steps-column">
+                    <h3 class="steps-title entreprise">🏢 Pour les entreprises</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Créez votre compte</h4>
+                            <p>Présentez votre entreprise et vos besoins</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Publiez une offre</h4>
+                            <p>Décrivez la mission, le budget et les compétences requises</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Choisissez votre étudiant</h4>
+                            <p>Consultez les profils et sélectionnez le candidat idéal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DERNIÈRES OFFRES ========== -->
+    <section class="latest-offers">
+        <div class="container">
+            <h2 class="section-title">Dernières offres publiées</h2>
+            <p class="section-subtitle">Des missions pour tous les profils</p>
+
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-tag">Développement Web</div>
+                    <h3>Création d'un site vitrine</h3>
+                    <p class="offer-company">🏢 Boulangerie Martin</p>
+                    <p class="offer-desc">Réalisation d'un site web simple pour présenter notre boulangerie artisanale.</p>
+                    <div class="offer-footer">
+                        <span class="offer-price">💰 150€</span>
+                        <span class="offer-duration">⏱️ 2 semaines</span>
+                    </div>
+                    <a href="connexion.html" class="btn btn-small">Voir l'offre</a>
+                </div>
+
+                <div class="offer-card">
+                    <div class="offer-tag">Design</div>
+                    <h3>Logo et charte graphique</h3>
+                    <p class="offer-company">🏢 StartupTech</p>
+                    <p class="offer-desc">Conception d'un logo moderne et d'une charte graphique complète.</p>
+                    <div class="offer-footer">
+                        <span class="offer-price">💰 200€</span>
+                        <span class="offer-duration">⏱️ 1 semaine</span>
+                    </div>
+                    <a href="connexion.html" class="btn btn-small">Voir l'offre</a>
+                </div>
+
+                <div class="offer-card">
+                    <div class="offer-tag">Rédaction</div>
+                    <h3>Articles de blog SEO</h3>
+                    <p class="offer-company">🏢 E-commerce Mode</p>
+                    <p class="offer-desc">Rédaction de 10 articles optimisés pour le référencement naturel.</p>
+                    <div class="offer-footer">
+                        <span class="offer-price">💰 100€</span>
+                        <span class="offer-duration">⏱️ 3 semaines</span>
+                    </div>
+                    <a href="connexion.html" class="btn btn-small">Voir l'offre</a>
+                </div>
+            </div>
+
+            <div class="center-btn">
+                <a href="offres.php" class="btn btn-primary">Voir toutes les offres →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>🎓 FreelanceEtudiant</h3>
+                    <p>La plateforme qui connecte les étudiants talentueux aux entreprises innovantes.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="offres.php">Offres</a></li>
+                        <li><a href="inscription.html">S'inscrire</a></li>
+                        <li><a href="connexion.html">Connexion</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>📧 contact@freelanceetudiant.fr</p>
+                    <p>📍 France</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 FreelanceEtudiant - Projet SIO1 - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

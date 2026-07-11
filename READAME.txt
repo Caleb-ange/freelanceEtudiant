@@ -1,0 +1,98 @@
+# 🎓 FreelanceEtudiant
+
+## À propos du projet
+
+FreelanceEtudiant est une plateforme web développée dans le cadre d'un projet académique. 
+Son objectif est de faciliter la mise en relation entre des étudiants à la recherche d'une
+première expérience professionnelle et des entreprises ayant des besoins ponctuels ou des budgets limités.
+
+La plateforme permet aux entreprises de publier des offres et aux étudiants de candidater 
+afin d'acquérir une expérience concrète tout en développant leurs compétences professionnelles.
+
+---
+
+## Fonctionnalités principales
+
+### Espace Étudiant
+
+* Création de compte
+* Connexion sécurisée
+* Consultation des offres disponibles
+* Dépôt et gestion du CV
+* Candidature aux offres
+
+### Espace Entreprise
+
+* Création de compte
+* Publication d'offres
+* Gestion des candidatures
+* Consultation des profils étudiants
+
+### Administration
+
+* Gestion des utilisateurs
+* Gestion des offres
+* Supervision de la plateforme
+
+---
+
+## Technologies utilisées
+
+| Technologie  | Utilisation            |
+| ------------ | ---------------------- |
+| PHP          | Développement back-end |
+| MySQL        | Base de données        |
+| HTML5        | Structure des pages    |
+| CSS3         | Mise en forme          |
+| JavaScript   | Interactivité          |
+
+
+---
+
+## Architecture du projet
+
+```text
+FreelanceEtudiant/
+│
+├── css/
+├── js/
+├── images/
+├── uploads/
+├── includes/
+│
+├── index.php
+├── connexion.php
+├── inscription.php
+├── dashboard.php
+├── offres.php
+├── candidature.php
+│
+└── database.sql
+
+
+## Équipe du projet
+
+* Caleb Mafouta
+* Yowan Ouamba
+* Claver Ndongo
+* IMMOUN Elias
+
+### Encadrement
+
+Projet réalisé sous la direction de Madame Nour EL Houda Ben Chaaben.
+
+---
+
+## Perspectives d'amélioration
+
+* Messagerie entre étudiants et entreprises
+* Notifications en temps réel
+* Système de recommandation des offres
+* Tableau de bord analytique
+* Déploiement cloud
+
+---
+
+## Licence
+
+Projet académique réalisé à des fins pédagogiques.

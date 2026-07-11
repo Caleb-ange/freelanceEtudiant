@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - FreelanceEtudiant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">🎓 <span>FreelanceEtudiant</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="offres.php">Offres</a></li>
+                <li><a href="connexion.html" class="active">Connexion</a></li>
+                <li><a href="inscription.html" class="btn-nav">S'inscrire</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FORMULAIRE DE CONNEXION -->
+    <main class="form-page">
+        <div class="form-container form-small">
+            <h1 class="form-title">Se connecter</h1>
+            <p class="form-subtitle">Accédez à votre espace personnel</p>
+
+            <!-- Affichage des messages PHP -->
+            <?php if (isset($_GET['erreur'])): ?>
+            <div class="alert alert-error">
+                ❌ Email ou mot de passe incorrect.
+            </div>
+            <?php endif; ?>
+
+            <?php if (isset($_GET['inscription'])): ?>
+            <div class="alert alert-success">
+                ✅ Inscription réussie ! Vous pouvez maintenant vous connecter.
+            </div>
+            <?php endif; ?>
+
+            <div id="message-zone"></div>
+
+            <!-- FORMULAIRE -->
+            <form id="form-connexion" action="connexion.php" method="POST" novalidate>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" 
+                           placeholder="exemple@email.com" required
+                           autocomplete="email">
+                    <span class="error-msg" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe">Mot de passe *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="mot_de_passe" name="mot_de_passe" 
+                               placeholder="Votre mot de passe" required
+                               autocomplete="current-password">
+                        <button type="button" class="toggle-password" 
+                                onclick="togglePassword('mot_de_passe')">👁️</button>
+                    </div>
+                    <span class="error-msg" id="error-mdp"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="souvenir">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Se connecter
+                </button>
+            </form>
+
+            <p class="form-footer">
+                Pas encore de compte ? 
+                <a href="inscription.html" class="link">S'inscrire gratuitement</a>
+            </p>
+
+            <!-- Compte de démo -->
+            <div class="demo-accounts">
+                <p class="demo-title">🔑 Comptes de démonstration :</p>
+                <div class="demo-item">
+                    <strong>Étudiant :</strong> etudiant@test.fr / test123
+                </div>
+                <div class="demo-item">
+                    <strong>Entreprise :</strong> entreprise@test.fr / test123
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-simple">
+        <p>© 2025 FreelanceEtudiant - Projet SIO1 S2</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
